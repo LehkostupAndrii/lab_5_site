@@ -4,44 +4,89 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Резюме — Андрій Легкоступ</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    #page-footer {
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <h1>Андрій Легкоступ</h1>
-    <p>Студент спеціальності Кібербезпека та захист інформації</p>
-    <p>
+  <header class="site-header">
+    <h1 id="main-title">Андрій Легкоступ</h1>
+    <p class="subtitle">Студент спеціальності Кібербезпека та захист інформації</p>
+    <p style="margin-top: 8px;">
       Email: <a href="mailto:andrii.lehkostup.kb.2024@lpnu.ua">andrii.lehkostup.kb.2024@lpnu.ua</a>
     </p>
+    <button id="theme-toggle-btn" type="button">Змінити тему</button>
   </header>
 
-  <main>
-    <section>
+  <main class="layout-grid">
+    <section class="card">
       <h2>Про себе</h2>
       <p>Вивчаю технології вебпрограмування, основи мереж та інформаційну безпеку.</p>
     </section>
 
-    <section>
+    <section class="card">
       <h2>Освіта</h2>
       <p>Національний університет «Львівська політехніка»</p>
     </section>
 
-    <section>
+    <section class="card">
       <h2>Досвід роботи</h2>
       <p>Навчальні проєкти та лабораторні роботи в університеті.</p>
     </section>
 
-    <section>
+    <section class="card">
       <h2>Навички</h2>
-      <ul>
+      <ul class="skills-list">
         <li>HTML (базова розмітка)</li>
         <li>Git та робота з репозиторіями</li>
         <li>Базові навички роботи в ОС і мережах</li>
       </ul>
     </section>
+
+    <section class="card" style="grid-column: 1 / -1;">
+      <h2>Відгуки (коментарі)</h2>
+      <div id="reviews-list">Завантаження...</div>
+    </section>
   </main>
 
-  <footer>
+  <footer id="page-footer">
     <p>Контактна сторінка створена для лабораторної роботи з вебпрограмування.</p>
+    <p id="sys-info"></p>
   </footer>
+
+  <div id="feedback-modal" class="modal hidden">
+    <div class="modal-box">
+      <h3>Зворотний зв'язок</h3>
+      <form action="https://formspree.io/f/mljnweop" method="POST">
+        <p>
+          <label>Ім'я:<br>
+            <input type="text" name="name" required>
+          </label>
+        </p>
+        <p>
+          <label>Email:<br>
+            <input type="email" name="email" required>
+          </label>
+        </p>
+        <p>
+          <label>Номер телефону:<br>
+            <input type="tel" name="phone" required>
+          </label>
+        </p>
+        <p>
+          <label>Повідомлення:<br>
+            <textarea name="message" rows="4" required></textarea>
+          </label>
+        </p>
+        <button type="submit">Надіслати</button>
+        <button id="close-modal-btn" type="button">Закрити</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
